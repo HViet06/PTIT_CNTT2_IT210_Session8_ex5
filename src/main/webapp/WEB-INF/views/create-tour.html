@@ -1,0 +1,23 @@
+<form th:action="@{/tour/create}" th:object="${tour}" method="post">
+
+    <div>
+        <input type="text" th:field="*{tourCode}" placeholder="Mã tour"/>
+        <p th:if="${#fields.hasErrors('tourCode')}"
+           th:errors="*{tourCode}" style="color:red"></p>
+    </div>
+
+    <div>
+        <input type="number" th:field="*{adultPrice}" placeholder="Giá người lớn"/>
+        <p th:if="${#fields.hasErrors('adultPrice')}"
+           th:errors="*{adultPrice}" style="color:red"></p>
+    </div>
+
+    <div>
+        <input type="date" th:field="*{startDate}"/>
+        <p th:if="${#fields.hasErrors('startDate')}"
+           th:errors="*{startDate}" style="color:red"></p>
+    </div>
+
+    <button type="submit">Tạo tour</button>
+
+</form>
